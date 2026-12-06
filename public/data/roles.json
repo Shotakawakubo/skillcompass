@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-06",
+    "note": "年収レンジと補正係数は、一般に公開されている求人情報・年収調査の傾向をもとにした推定値です（単位: 万円）。特定の企業の水準を示すものではありません。"
+  },
+  "adjustments": {
+    "area": { "tokyo": 1.0, "kanagawa": 0.97, "osaka": 0.92, "nagoya": 0.92, "fukuoka": 0.88, "remote": 0.98, "other": 0.85 },
+    "english": { "none": 1.0, "reading": 1.02, "business": 1.08, "fluent": 1.15 },
+    "levelExperience": {
+      "junior": { "min": 0, "max": 3 },
+      "middle": { "min": 3, "max": 7 },
+      "senior": { "min": 6, "max": 12 },
+      "lead": { "min": 8, "max": 15 },
+      "manager": { "min": 10, "max": 20 }
+    },
+    "experienceSpread": 0.06,
+    "certificationBonusCap": 80
+  },
+  "roles": [
+    {
+      "id": "infra_engineer",
+      "name": "インフラエンジニア",
+      "description": "サーバー・ネットワーク・仮想化基盤の設計、構築、運用を担う",
+      "requirements": { "infra_nw": 70, "cloud": 30, "security": 30, "corp_it": 0, "dev_auto": 30, "design_pm": 30 },
+      "keySkills": ["linux_admin", "network_design", "virtualization", "server_monitoring"],
+      "keyCertifications": ["lpic2", "ccna", "nw"],
+      "salaryByLevel": {
+        "junior": { "min": 350, "max": 450 },
+        "middle": { "min": 450, "max": 600 },
+        "senior": { "min": 550, "max": 750 },
+        "lead": { "min": 650, "max": 850 },
+        "manager": { "min": 750, "max": 1000 }
+      }
+    },
+    {
+      "id": "network_engineer",
+      "name": "ネットワークエンジニア",
+      "description": "社内・拠点間・データセンターのネットワークを設計、構築、運用する",
+      "requirements": { "infra_nw": 80, "cloud": 20, "security": 35, "corp_it": 0, "dev_auto": 20, "design_pm": 30 },
+      "keySkills": ["routing_switching", "network_design", "firewall_ops", "load_balancer"],
+      "keyCertifications": ["ccna", "ccnp", "nw"],
+      "salaryByLevel": {
+        "junior": { "min": 350, "max": 450 },
+        "middle": { "min": 450, "max": 620 },
+        "senior": { "min": 570, "max": 780 },
+        "lead": { "min": 670, "max": 880 },
+        "manager": { "min": 760, "max": 1000 }
+      }
+    },
+    {
+      "id": "cloud_engineer",
+      "name": "クラウドエンジニア",
+      "description": "パブリッククラウド上のシステム基盤を設計、構築、運用する",
+      "requirements": { "infra_nw": 40, "cloud": 75, "security": 35, "corp_it": 0, "dev_auto": 45, "design_pm": 25 },
+      "keySkills": ["aws", "cloud_network", "iac_terraform", "container"],
+      "keyCertifications": ["aws_saa", "aws_sap", "az104", "gcp_ace"],
+      "salaryByLevel": {
+        "junior": { "min": 400, "max": 520 },
+        "middle": { "min": 500, "max": 680 },
+        "senior": { "min": 620, "max": 850 },
+        "lead": { "min": 720, "max": 950 },
+        "manager": { "min": 800, "max": 1100 }
+      }
+    },
+    {
+      "id": "sre",
+      "name": "SRE",
+      "description": "サービスの信頼性を指標で管理し、運用の自動化と改善を進める",
+      "requirements": { "infra_nw": 45, "cloud": 60, "security": 25, "corp_it": 0, "dev_auto": 70, "design_pm": 20 },
+      "keySkills": ["kubernetes", "ci_cd", "server_monitoring", "python"],
+      "keyCertifications": ["cka", "aws_sap", "terraform_assoc"],
+      "salaryByLevel": {
+        "junior": { "min": 420, "max": 550 },
+        "middle": { "min": 550, "max": 750 },
+        "senior": { "min": 680, "max": 950 },
+        "lead": { "min": 800, "max": 1100 },
+        "manager": { "min": 900, "max": 1250 }
+      }
+    },
+    {
+      "id": "devops_engineer",
+      "name": "DevOps・プラットフォームエンジニア",
+      "description": "開発基盤・デプロイパイプライン・IaCを整備し、開発チームを支える",
+      "requirements": { "infra_nw": 30, "cloud": 55, "security": 25, "corp_it": 0, "dev_auto": 75, "design_pm": 20 },
+      "keySkills": ["ci_cd", "iac_terraform", "container", "git"],
+      "keyCertifications": ["terraform_assoc", "cka", "aws_saa"],
+      "salaryByLevel": {
+        "junior": { "min": 420, "max": 550 },
+        "middle": { "min": 550, "max": 730 },
+        "senior": { "min": 650, "max": 900 },
+        "lead": { "min": 780, "max": 1050 },
+        "manager": { "min": 880, "max": 1200 }
+      }
+    },
+    {
+      "id": "security_engineer",
+      "name": "セキュリティエンジニア",
+      "description": "防御の設計・導入、脆弱性対応、セキュリティ製品の運用を担う",
+      "requirements": { "infra_nw": 45, "cloud": 35, "security": 80, "corp_it": 20, "dev_auto": 25, "design_pm": 25 },
+      "keySkills": ["vuln_management", "zero_trust", "edr", "cloud_security"],
+      "keyCertifications": ["sc", "cissp", "sec_plus", "aws_scs"],
+      "salaryByLevel": {
+        "junior": { "min": 420, "max": 550 },
+        "middle": { "min": 550, "max": 720 },
+        "senior": { "min": 680, "max": 920 },
+        "lead": { "min": 800, "max": 1050 },
+        "manager": { "min": 900, "max": 1250 }
+      }
+    },
+    {
+      "id": "soc_analyst",
+      "name": "SOCアナリスト・CSIRT",
+      "description": "ログ監視とアラートの分析、インシデント対応を担う",
+      "requirements": { "infra_nw": 35, "cloud": 20, "security": 75, "corp_it": 0, "dev_auto": 20, "design_pm": 0 },
+      "keySkills": ["siem_monitoring", "incident_response", "edr"],
+      "keyCertifications": ["sec_plus", "sc"],
+      "salaryByLevel": {
+        "junior": { "min": 350, "max": 450 },
+        "middle": { "min": 450, "max": 600 },
+        "senior": { "min": 550, "max": 750 },
+        "lead": { "min": 650, "max": 850 },
+        "manager": { "min": 750, "max": 950 }
+      }
+    },
+    {
+      "id": "corporate_it",
+      "name": "社内SE（コーポレートIT）",
+      "description": "ID管理・端末管理・SaaS管理など、社内のIT環境を企画、運用する",
+      "requirements": { "infra_nw": 40, "cloud": 30, "security": 40, "corp_it": 75, "dev_auto": 20, "design_pm": 40 },
+      "keySkills": ["id_management", "mdm", "saas_admin", "m365_admin"],
+      "keyCertifications": ["ms102", "md102", "sg", "itil4"],
+      "salaryByLevel": {
+        "junior": { "min": 350, "max": 450 },
+        "middle": { "min": 450, "max": 580 },
+        "senior": { "min": 550, "max": 720 },
+        "lead": { "min": 650, "max": 850 },
+        "manager": { "min": 750, "max": 1000 }
+      }
+    },
+    {
+      "id": "it_support",
+      "name": "ITサポート・ヘルプデスク",
+      "description": "社員からの問い合わせ対応、端末の準備、IT資産の管理を担う",
+      "requirements": { "infra_nw": 25, "cloud": 0, "security": 20, "corp_it": 60, "dev_auto": 0, "design_pm": 15 },
+      "keySkills": ["helpdesk", "it_asset", "m365_admin"],
+      "keyCertifications": ["itil4", "sg", "ms102"],
+      "salaryByLevel": {
+        "junior": { "min": 300, "max": 380 },
+        "middle": { "min": 360, "max": 460 },
+        "senior": { "min": 420, "max": 540 },
+        "lead": { "min": 480, "max": 620 },
+        "manager": { "min": 550, "max": 720 }
+      }
+    },
+    {
+      "id": "backend_engineer",
+      "name": "バックエンドエンジニア",
+      "description": "Web APIやサーバーサイドのアプリケーションを設計、実装する",
+      "requirements": { "infra_nw": 20, "cloud": 35, "security": 20, "corp_it": 0, "dev_auto": 80, "design_pm": 30 },
+      "keySkills": ["web_backend", "sql_db", "api_integration", "git"],
+      "keyCertifications": ["ap", "aws_saa"],
+      "salaryByLevel": {
+        "junior": { "min": 380, "max": 480 },
+        "middle": { "min": 480, "max": 650 },
+        "senior": { "min": 600, "max": 850 },
+        "lead": { "min": 720, "max": 980 },
+        "manager": { "min": 820, "max": 1150 }
+      }
+    },
+    {
+      "id": "it_pm",
+      "name": "ITプロジェクトマネージャー",
+      "description": "システム導入・更改プロジェクトの計画、推進、ベンダー管理を担う",
+      "requirements": { "infra_nw": 35, "cloud": 25, "security": 25, "corp_it": 25, "dev_auto": 20, "design_pm": 80 },
+      "keySkills": ["project_mgmt", "requirements", "vendor_mgmt", "stakeholder"],
+      "keyCertifications": ["pm", "pmp", "ap"],
+      "salaryByLevel": {
+        "junior": { "min": 400, "max": 500 },
+        "middle": { "min": 500, "max": 680 },
+        "senior": { "min": 650, "max": 880 },
+        "lead": { "min": 780, "max": 1050 },
+        "manager": { "min": 900, "max": 1300 }
+      }
+    },
+    {
+      "id": "infra_architect",
+      "name": "インフラアーキテクト",
+      "description": "オンプレミス・クラウド・セキュリティを横断して全体の方式を設計する",
+      "requirements": { "infra_nw": 75, "cloud": 65, "security": 50, "corp_it": 0, "dev_auto": 35, "design_pm": 55 },
+      "keySkills": ["network_design", "cloud_network", "basic_design", "zero_trust"],
+      "keyCertifications": ["nw", "aws_sap", "az305", "sa"],
+      "salaryByLevel": {
+        "junior": { "min": 480, "max": 600 },
+        "middle": { "min": 600, "max": 800 },
+        "senior": { "min": 750, "max": 1000 },
+        "lead": { "min": 880, "max": 1150 },
+        "manager": { "min": 950, "max": 1350 }
+      }
+    }
+  ]
+}

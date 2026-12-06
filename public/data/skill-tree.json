@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-06",
+    "note": "学習順序は一般的な学習ロードマップの傾向をもとにした目安です。必要レベル（requiredLevel）も推定値です。"
+  },
+  "tracks": [
+    { "id": "network", "label": "ネットワーク", "description": "サーバー・ネットワークの基礎から設計、専門資格まで" },
+    { "id": "security", "label": "セキュリティ・ゼロトラスト", "description": "脆弱性管理と監視からインシデント対応、ゼロトラスト設計まで" },
+    { "id": "cloud", "label": "クラウド・自動化", "description": "クラウドの基礎からIaC、コンテナ、上位資格まで" },
+    { "id": "corporate", "label": "コーポレートIT", "description": "ヘルプデスクからID管理・端末管理、社内ITのガバナンスまで" }
+  ],
+  "nodes": [
+    { "id": "n_linux", "track": "network", "kind": "skill", "refId": "linux_admin", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 0 } },
+    { "id": "n_routing", "track": "network", "kind": "skill", "refId": "routing_switching", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 1 } },
+    { "id": "n_dns", "track": "network", "kind": "skill", "refId": "dns_dhcp", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 2 } },
+    { "id": "n_lpic1", "track": "network", "kind": "certification", "refId": "lpic1", "requiredLevel": null, "prerequisites": ["n_linux"], "position": { "col": 1, "row": 0 } },
+    { "id": "n_ccna", "track": "network", "kind": "certification", "refId": "ccna", "requiredLevel": null, "prerequisites": ["n_routing"], "position": { "col": 1, "row": 1 } },
+    { "id": "n_firewall", "track": "network", "kind": "skill", "refId": "firewall_ops", "requiredLevel": 3, "prerequisites": ["n_ccna"], "position": { "col": 2, "row": 1 } },
+    { "id": "n_lb", "track": "network", "kind": "skill", "refId": "load_balancer", "requiredLevel": 3, "prerequisites": ["n_ccna", "n_dns"], "position": { "col": 2, "row": 2 } },
+    { "id": "n_ccnp", "track": "network", "kind": "certification", "refId": "ccnp", "requiredLevel": null, "prerequisites": ["n_ccna"], "position": { "col": 2, "row": 0 } },
+    { "id": "n_netdesign", "track": "network", "kind": "skill", "refId": "network_design", "requiredLevel": 3, "prerequisites": ["n_firewall", "n_lb"], "position": { "col": 3, "row": 1 } },
+    { "id": "n_nw", "track": "network", "kind": "certification", "refId": "nw", "requiredLevel": null, "prerequisites": ["n_netdesign"], "position": { "col": 4, "row": 1 } },
+
+    { "id": "s_sg", "track": "security", "kind": "certification", "refId": "sg", "requiredLevel": null, "prerequisites": [], "position": { "col": 0, "row": 0 } },
+    { "id": "s_vuln", "track": "security", "kind": "skill", "refId": "vuln_management", "requiredLevel": 2, "prerequisites": ["n_linux"], "position": { "col": 0, "row": 1 } },
+    { "id": "s_secplus", "track": "security", "kind": "certification", "refId": "sec_plus", "requiredLevel": null, "prerequisites": ["s_sg"], "position": { "col": 1, "row": 0 } },
+    { "id": "s_siem", "track": "security", "kind": "skill", "refId": "siem_monitoring", "requiredLevel": 3, "prerequisites": ["s_vuln", "n_firewall"], "position": { "col": 1, "row": 1 } },
+    { "id": "s_edr", "track": "security", "kind": "skill", "refId": "edr", "requiredLevel": 3, "prerequisites": ["c_mdm"], "position": { "col": 1, "row": 2 } },
+    { "id": "s_zt", "track": "security", "kind": "skill", "refId": "zero_trust", "requiredLevel": 3, "prerequisites": ["s_secplus", "c_idm"], "position": { "col": 2, "row": 0 } },
+    { "id": "s_ir", "track": "security", "kind": "skill", "refId": "incident_response", "requiredLevel": 3, "prerequisites": ["s_siem", "s_edr"], "position": { "col": 2, "row": 1 } },
+    { "id": "s_cloudsec", "track": "security", "kind": "skill", "refId": "cloud_security", "requiredLevel": 3, "prerequisites": ["k_saa"], "position": { "col": 2, "row": 2 } },
+    { "id": "s_sc", "track": "security", "kind": "certification", "refId": "sc", "requiredLevel": null, "prerequisites": ["s_ir", "s_zt"], "position": { "col": 3, "row": 1 } },
+    { "id": "s_cissp", "track": "security", "kind": "certification", "refId": "cissp", "requiredLevel": null, "prerequisites": ["s_sc"], "position": { "col": 4, "row": 1 } },
+
+    { "id": "k_aws", "track": "cloud", "kind": "skill", "refId": "aws", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 0 } },
+    { "id": "k_python", "track": "cloud", "kind": "skill", "refId": "python", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 1 } },
+    { "id": "k_git", "track": "cloud", "kind": "skill", "refId": "git", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 2 } },
+    { "id": "k_saa", "track": "cloud", "kind": "certification", "refId": "aws_saa", "requiredLevel": null, "prerequisites": ["k_aws"], "position": { "col": 1, "row": 0 } },
+    { "id": "k_iac", "track": "cloud", "kind": "skill", "refId": "iac_terraform", "requiredLevel": 3, "prerequisites": ["k_aws", "k_git"], "position": { "col": 1, "row": 1 } },
+    { "id": "k_cicd", "track": "cloud", "kind": "skill", "refId": "ci_cd", "requiredLevel": 3, "prerequisites": ["k_git", "k_python"], "position": { "col": 1, "row": 2 } },
+    { "id": "k_cloudnw", "track": "cloud", "kind": "skill", "refId": "cloud_network", "requiredLevel": 3, "prerequisites": ["k_saa", "n_routing"], "position": { "col": 2, "row": 0 } },
+    { "id": "k_terraform", "track": "cloud", "kind": "certification", "refId": "terraform_assoc", "requiredLevel": null, "prerequisites": ["k_iac"], "position": { "col": 2, "row": 1 } },
+    { "id": "k_container", "track": "cloud", "kind": "skill", "refId": "container", "requiredLevel": 3, "prerequisites": ["k_cicd", "n_linux"], "position": { "col": 2, "row": 2 } },
+    { "id": "k_sap", "track": "cloud", "kind": "certification", "refId": "aws_sap", "requiredLevel": null, "prerequisites": ["k_cloudnw"], "position": { "col": 3, "row": 0 } },
+    { "id": "k_k8s", "track": "cloud", "kind": "skill", "refId": "kubernetes", "requiredLevel": 3, "prerequisites": ["k_container"], "position": { "col": 3, "row": 2 } },
+    { "id": "k_cka", "track": "cloud", "kind": "certification", "refId": "cka", "requiredLevel": null, "prerequisites": ["k_k8s"], "position": { "col": 4, "row": 2 } },
+
+    { "id": "c_helpdesk", "track": "corporate", "kind": "skill", "refId": "helpdesk", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 0 } },
+    { "id": "c_m365", "track": "corporate", "kind": "skill", "refId": "m365_admin", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 1 } },
+    { "id": "c_asset", "track": "corporate", "kind": "skill", "refId": "it_asset", "requiredLevel": 2, "prerequisites": [], "position": { "col": 0, "row": 2 } },
+    { "id": "c_itil", "track": "corporate", "kind": "certification", "refId": "itil4", "requiredLevel": null, "prerequisites": ["c_helpdesk"], "position": { "col": 1, "row": 0 } },
+    { "id": "c_idm", "track": "corporate", "kind": "skill", "refId": "id_management", "requiredLevel": 3, "prerequisites": ["c_m365"], "position": { "col": 1, "row": 1 } },
+    { "id": "c_mdm", "track": "corporate", "kind": "skill", "refId": "mdm", "requiredLevel": 3, "prerequisites": ["c_asset", "c_m365"], "position": { "col": 1, "row": 2 } },
+    { "id": "c_policy", "track": "corporate", "kind": "skill", "refId": "it_policy", "requiredLevel": 3, "prerequisites": ["c_itil", "s_sg"], "position": { "col": 2, "row": 0 } },
+    { "id": "c_saas", "track": "corporate", "kind": "skill", "refId": "saas_admin", "requiredLevel": 3, "prerequisites": ["c_idm"], "position": { "col": 2, "row": 1 } },
+    { "id": "c_ps", "track": "corporate", "kind": "skill", "refId": "powershell", "requiredLevel": 3, "prerequisites": ["c_mdm"], "position": { "col": 2, "row": 2 } },
+    { "id": "c_ms102", "track": "corporate", "kind": "certification", "refId": "ms102", "requiredLevel": null, "prerequisites": ["c_saas", "c_idm"], "position": { "col": 3, "row": 1 } },
+    { "id": "c_md102", "track": "corporate", "kind": "certification", "refId": "md102", "requiredLevel": null, "prerequisites": ["c_mdm"], "position": { "col": 3, "row": 2 } }
+  ]
+}

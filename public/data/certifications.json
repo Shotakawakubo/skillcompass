@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-06",
+    "note": "資格の難易度・スコア加算・年収加算は、一般的な公開情報（合格率・求人での扱われ方など）の傾向をもとにした推定値です。実際の評価は企業や職種によって異なります。"
+  },
+  "certifications": [
+    { "id": "fe", "name": "基本情報技術者試験", "issuer": "IPA（情報処理推進機構）", "categories": ["dev_auto", "design_pm"], "difficulty": 2, "scoreBoost": { "dev_auto": 3, "design_pm": 2 }, "salaryBonus": 5, "requiresRenewal": false },
+    { "id": "ap", "name": "応用情報技術者試験", "issuer": "IPA（情報処理推進機構）", "categories": ["design_pm", "dev_auto", "security"], "difficulty": 3, "scoreBoost": { "design_pm": 5, "dev_auto": 3, "security": 3 }, "salaryBonus": 10, "requiresRenewal": false },
+    { "id": "nw", "name": "ネットワークスペシャリスト試験", "issuer": "IPA（情報処理推進機構）", "categories": ["infra_nw"], "difficulty": 5, "scoreBoost": { "infra_nw": 15 }, "salaryBonus": 30, "requiresRenewal": false },
+    { "id": "sc", "name": "情報処理安全確保支援士", "issuer": "IPA（情報処理推進機構）", "categories": ["security"], "difficulty": 5, "scoreBoost": { "security": 15 }, "salaryBonus": 30, "requiresRenewal": true },
+    { "id": "sg", "name": "情報セキュリティマネジメント試験", "issuer": "IPA（情報処理推進機構）", "categories": ["security", "corp_it"], "difficulty": 2, "scoreBoost": { "security": 4, "corp_it": 3 }, "salaryBonus": 5, "requiresRenewal": false },
+    { "id": "pm", "name": "プロジェクトマネージャ試験", "issuer": "IPA（情報処理推進機構）", "categories": ["design_pm"], "difficulty": 5, "scoreBoost": { "design_pm": 15 }, "salaryBonus": 30, "requiresRenewal": false },
+    { "id": "sa", "name": "システムアーキテクト試験", "issuer": "IPA（情報処理推進機構）", "categories": ["design_pm", "dev_auto"], "difficulty": 5, "scoreBoost": { "design_pm": 12, "dev_auto": 4 }, "salaryBonus": 25, "requiresRenewal": false },
+    { "id": "ccna", "name": "CCNA", "issuer": "Cisco", "categories": ["infra_nw"], "difficulty": 3, "scoreBoost": { "infra_nw": 8 }, "salaryBonus": 10, "requiresRenewal": true },
+    { "id": "ccnp", "name": "CCNP Enterprise", "issuer": "Cisco", "categories": ["infra_nw"], "difficulty": 4, "scoreBoost": { "infra_nw": 12 }, "salaryBonus": 25, "requiresRenewal": true },
+    { "id": "lpic1", "name": "LPIC-1", "issuer": "LPI", "categories": ["infra_nw"], "difficulty": 2, "scoreBoost": { "infra_nw": 5 }, "salaryBonus": 5, "requiresRenewal": true },
+    { "id": "lpic2", "name": "LPIC-2", "issuer": "LPI", "categories": ["infra_nw"], "difficulty": 3, "scoreBoost": { "infra_nw": 8 }, "salaryBonus": 10, "requiresRenewal": true },
+    { "id": "aws_saa", "name": "AWS Certified Solutions Architect - Associate", "issuer": "Amazon Web Services", "categories": ["cloud"], "difficulty": 3, "scoreBoost": { "cloud": 10 }, "salaryBonus": 15, "requiresRenewal": true },
+    { "id": "aws_sap", "name": "AWS Certified Solutions Architect - Professional", "issuer": "Amazon Web Services", "categories": ["cloud"], "difficulty": 5, "scoreBoost": { "cloud": 15 }, "salaryBonus": 30, "requiresRenewal": true },
+    { "id": "aws_scs", "name": "AWS Certified Security - Specialty", "issuer": "Amazon Web Services", "categories": ["cloud", "security"], "difficulty": 4, "scoreBoost": { "cloud": 5, "security": 8 }, "salaryBonus": 20, "requiresRenewal": true },
+    { "id": "az104", "name": "Microsoft Certified: Azure Administrator Associate", "issuer": "Microsoft", "categories": ["cloud", "corp_it"], "difficulty": 3, "scoreBoost": { "cloud": 8, "corp_it": 3 }, "salaryBonus": 15, "requiresRenewal": true },
+    { "id": "az305", "name": "Microsoft Certified: Azure Solutions Architect Expert", "issuer": "Microsoft", "categories": ["cloud"], "difficulty": 4, "scoreBoost": { "cloud": 12 }, "salaryBonus": 25, "requiresRenewal": true },
+    { "id": "gcp_ace", "name": "Google Cloud Associate Cloud Engineer", "issuer": "Google Cloud", "categories": ["cloud"], "difficulty": 3, "scoreBoost": { "cloud": 8 }, "salaryBonus": 10, "requiresRenewal": true },
+    { "id": "gcp_pca", "name": "Google Cloud Professional Cloud Architect", "issuer": "Google Cloud", "categories": ["cloud"], "difficulty": 4, "scoreBoost": { "cloud": 12 }, "salaryBonus": 25, "requiresRenewal": true },
+    { "id": "cka", "name": "Certified Kubernetes Administrator (CKA)", "issuer": "CNCF / Linux Foundation", "categories": ["cloud", "dev_auto"], "difficulty": 4, "scoreBoost": { "cloud": 8, "dev_auto": 4 }, "salaryBonus": 20, "requiresRenewal": true },
+    { "id": "terraform_assoc", "name": "Terraform Associate", "issuer": "HashiCorp", "categories": ["dev_auto", "cloud"], "difficulty": 3, "scoreBoost": { "dev_auto": 6, "cloud": 3 }, "salaryBonus": 10, "requiresRenewal": true },
+    { "id": "sec_plus", "name": "CompTIA Security+", "issuer": "CompTIA", "categories": ["security"], "difficulty": 3, "scoreBoost": { "security": 8 }, "salaryBonus": 10, "requiresRenewal": true },
+    { "id": "cissp", "name": "CISSP", "issuer": "ISC2", "categories": ["security", "design_pm"], "difficulty": 5, "scoreBoost": { "security": 15, "design_pm": 4 }, "salaryBonus": 40, "requiresRenewal": true },
+    { "id": "ms102", "name": "Microsoft 365 Certified: Administrator Expert", "issuer": "Microsoft", "categories": ["corp_it"], "difficulty": 3, "scoreBoost": { "corp_it": 10 }, "salaryBonus": 15, "requiresRenewal": true },
+    { "id": "md102", "name": "Microsoft 365 Certified: Endpoint Administrator Associate", "issuer": "Microsoft", "categories": ["corp_it"], "difficulty": 3, "scoreBoost": { "corp_it": 8 }, "salaryBonus": 10, "requiresRenewal": true },
+    { "id": "itil4", "name": "ITIL 4 Foundation", "issuer": "PeopleCert", "categories": ["corp_it", "design_pm"], "difficulty": 2, "scoreBoost": { "corp_it": 5, "design_pm": 3 }, "salaryBonus": 5, "requiresRenewal": false },
+    { "id": "pmp", "name": "PMP", "issuer": "PMI", "categories": ["design_pm"], "difficulty": 4, "scoreBoost": { "design_pm": 12 }, "salaryBonus": 30, "requiresRenewal": true }
+  ]
+}

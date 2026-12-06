@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-12-06",
+    "note": "スキルの分類と重みは一般的な求人票・技術書で扱われる範囲をもとにした目安です。重み（weight）は領域スコアへの寄与の推定値です。"
+  },
+  "categories": [
+    { "id": "infra_nw", "label": "インフラ・ネットワーク", "shortLabel": "インフラ・NW", "description": "サーバー・ネットワークの設計、構築、運用" },
+    { "id": "cloud", "label": "クラウド", "shortLabel": "クラウド", "description": "パブリッククラウドの設計、構築、運用" },
+    { "id": "security", "label": "セキュリティ", "shortLabel": "セキュリティ", "description": "防御設計、脆弱性対応、監視、インシデント対応" },
+    { "id": "corp_it", "label": "社内IT・運用", "shortLabel": "社内IT", "description": "ID管理、端末管理、SaaS管理、ヘルプデスク、IT資産管理" },
+    { "id": "dev_auto", "label": "開発・自動化", "shortLabel": "開発・自動化", "description": "プログラミング、スクリプト、IaC、CI/CD" },
+    { "id": "design_pm", "label": "設計・プロジェクト管理", "shortLabel": "設計・PM", "description": "要件定義、基本設計、プロジェクト管理、ベンダー調整" }
+  ],
+  "skills": [
+    { "id": "linux_admin", "name": "Linuxサーバー構築・運用", "category": "infra_nw", "description": "ディストリビューションの導入、ユーザー・権限・サービス管理、ログ調査、パッチ適用", "weight": 1.0, "tags": ["Linux", "サーバー"] },
+    { "id": "windows_server", "name": "Windows Server構築・運用", "category": "infra_nw", "description": "役割と機能の構成、ファイルサーバー、グループポリシー、更新管理", "weight": 1.0, "tags": ["Windows", "サーバー"] },
+    { "id": "routing_switching", "name": "ルーティング・スイッチング", "category": "infra_nw", "description": "VLAN、静的/動的ルーティング（OSPF・BGP）、L2/L3スイッチの設定", "weight": 1.1, "tags": ["ネットワーク"] },
+    { "id": "network_design", "name": "ネットワーク設計", "category": "infra_nw", "description": "拠点間接続、冗長構成、アドレス設計、帯域・可用性の設計", "weight": 1.2, "tags": ["ネットワーク", "設計"] },
+    { "id": "firewall_ops", "name": "ファイアウォール・UTM運用", "category": "infra_nw", "description": "ポリシー設計、NAT、VPN、ログ確認と変更管理", "weight": 1.0, "tags": ["ネットワーク", "セキュリティ"] },
+    { "id": "load_balancer", "name": "ロードバランサー・プロキシ", "category": "infra_nw", "description": "負荷分散、ヘルスチェック、TLS終端、リバースプロキシの構成", "weight": 0.9, "tags": ["ネットワーク"] },
+    { "id": "dns_dhcp", "name": "DNS・DHCP・NTPなど基盤サービス", "category": "infra_nw", "description": "名前解決、アドレス配布、時刻同期など基盤サービスの設計と運用", "weight": 0.8, "tags": ["ネットワーク", "サーバー"] },
+    { "id": "virtualization", "name": "サーバー仮想化", "category": "infra_nw", "description": "ハイパーバイザーの構築、リソース設計、ライブマイグレーション、バックアップ連携", "weight": 1.0, "tags": ["仮想化"] },
+    { "id": "server_monitoring", "name": "監視設計・運用", "category": "infra_nw", "description": "死活・性能監視、アラート設計、ダッシュボード、障害一次対応", "weight": 0.9, "tags": ["監視", "運用"] },
+    { "id": "storage_backup", "name": "ストレージ・バックアップ", "category": "infra_nw", "description": "RAID・NAS・SAN、バックアップ方式、リストア訓練、DR設計", "weight": 0.9, "tags": ["ストレージ"] },
+
+    { "id": "aws", "name": "AWS構築・運用", "category": "cloud", "description": "EC2・VPC・S3・IAMなど主要サービスの構築と運用", "weight": 1.1, "tags": ["AWS"] },
+    { "id": "azure", "name": "Azure構築・運用", "category": "cloud", "description": "仮想マシン、仮想ネットワーク、ストレージ、RBACの構築と運用", "weight": 1.1, "tags": ["Azure"] },
+    { "id": "gcp", "name": "Google Cloud構築・運用", "category": "cloud", "description": "Compute Engine、VPC、Cloud Storage、IAMの構築と運用", "weight": 1.0, "tags": ["Google Cloud"] },
+    { "id": "cloud_network", "name": "クラウドネットワーク設計", "category": "cloud", "description": "VPC設計、オンプレミスとの閉域接続、ハイブリッド構成", "weight": 1.2, "tags": ["ネットワーク", "設計"] },
+    { "id": "container", "name": "コンテナ", "category": "cloud", "description": "コンテナイメージの作成、レジストリ運用、マネージドコンテナサービス", "weight": 1.0, "tags": ["コンテナ"] },
+    { "id": "kubernetes", "name": "Kubernetes運用", "category": "cloud", "description": "クラスター構築、マニフェスト管理、スケーリング、障害対応", "weight": 1.2, "tags": ["コンテナ", "Kubernetes"] },
+    { "id": "serverless", "name": "サーバーレス", "category": "cloud", "description": "関数実行サービス、イベント駆動構成、マネージドDBとの連携", "weight": 0.9, "tags": ["サーバーレス"] },
+    { "id": "cloud_cost", "name": "クラウドコスト管理", "category": "cloud", "description": "利用状況の可視化、予約購入・リソース最適化、予算アラート", "weight": 0.8, "tags": ["FinOps"] },
+
+    { "id": "vuln_management", "name": "脆弱性管理", "category": "security", "description": "脆弱性情報の収集、スキャン、リスク評価、パッチ適用の管理", "weight": 1.0, "tags": ["脆弱性"] },
+    { "id": "siem_monitoring", "name": "SIEM・ログ監視", "category": "security", "description": "ログ収集基盤、相関ルール、アラートのトリアージ", "weight": 1.1, "tags": ["監視", "SOC"] },
+    { "id": "incident_response", "name": "インシデント対応", "category": "security", "description": "初動対応、封じ込め、原因調査、報告と再発防止", "weight": 1.2, "tags": ["CSIRT"] },
+    { "id": "zero_trust", "name": "ゼロトラスト設計", "category": "security", "description": "ID基盤を軸にしたアクセス制御、条件付きアクセス、SASE/SSEの設計", "weight": 1.2, "tags": ["ゼロトラスト", "設計"] },
+    { "id": "edr", "name": "EDR・エンドポイント保護", "category": "security", "description": "EDR・ウイルス対策の導入、検知内容の調査、隔離と復旧", "weight": 1.0, "tags": ["エンドポイント"] },
+    { "id": "waf_ddos", "name": "WAF・DDoS対策", "category": "security", "description": "Webアプリケーションの防御ルール設計と誤検知チューニング", "weight": 0.9, "tags": ["Web"] },
+    { "id": "security_policy", "name": "セキュリティポリシー・リスク評価", "category": "security", "description": "規程やガイドラインの策定、リスクアセスメント、監査対応", "weight": 1.0, "tags": ["ガバナンス"] },
+    { "id": "cloud_security", "name": "クラウドセキュリティ", "category": "security", "description": "クラウドの設定監査、権限設計、暗号化、セキュリティサービスの活用", "weight": 1.1, "tags": ["クラウド"] },
+    { "id": "pentest_basic", "name": "脆弱性診断・ペネトレーションテスト", "category": "security", "description": "Web・プラットフォームの診断、結果の評価と報告", "weight": 1.1, "tags": ["診断"] },
+
+    { "id": "id_management", "name": "ID管理・認証基盤", "category": "corp_it", "description": "ディレクトリサービス、シングルサインオン、多要素認証、入退社に伴うアカウント管理", "weight": 1.2, "tags": ["ID管理", "SSO"] },
+    { "id": "mdm", "name": "端末管理（MDM）", "category": "corp_it", "description": "PC・スマートフォンのキッティング、構成プロファイル、更新とアプリ配布", "weight": 1.0, "tags": ["端末管理"] },
+    { "id": "saas_admin", "name": "SaaS管理", "category": "corp_it", "description": "SaaSの導入評価、権限設計、ライセンス管理、利用状況の棚卸し", "weight": 1.0, "tags": ["SaaS"] },
+    { "id": "m365_admin", "name": "グループウェア管理", "category": "corp_it", "description": "メール・ファイル共有・チャットなど業務用グループウェアのテナント管理", "weight": 1.0, "tags": ["グループウェア"] },
+    { "id": "helpdesk", "name": "ヘルプデスク・ユーザーサポート", "category": "corp_it", "description": "問い合わせ対応、ナレッジ整備、チケット管理、エスカレーション", "weight": 0.8, "tags": ["サポート"] },
+    { "id": "it_asset", "name": "IT資産管理", "category": "corp_it", "description": "ハードウェア・ソフトウェア・ライセンスの台帳管理と棚卸し", "weight": 0.8, "tags": ["資産管理"] },
+    { "id": "office_network", "name": "オフィスネットワーク・無線LAN", "category": "corp_it", "description": "拠点LAN・無線LAN・複合機など社内環境の構築とトラブル対応", "weight": 0.9, "tags": ["ネットワーク"] },
+    { "id": "it_policy", "name": "社内IT規程・ガバナンス", "category": "corp_it", "description": "IT利用ルールの整備、権限申請フロー、監査対応、教育", "weight": 0.9, "tags": ["ガバナンス"] },
+
+    { "id": "python", "name": "Python", "category": "dev_auto", "description": "業務自動化、API連携、データ処理のスクリプトやツールの作成", "weight": 1.0, "tags": ["言語"] },
+    { "id": "shell_script", "name": "シェルスクリプト", "category": "dev_auto", "description": "Bashなどによる運用作業の自動化とバッチ処理", "weight": 0.8, "tags": ["言語", "自動化"] },
+    { "id": "powershell", "name": "PowerShell", "category": "dev_auto", "description": "Windows・ディレクトリ・グループウェア管理作業の自動化", "weight": 0.8, "tags": ["言語", "自動化"] },
+    { "id": "iac_terraform", "name": "IaC（Terraformなど）", "category": "dev_auto", "description": "インフラ構成のコード化、モジュール設計、状態管理、レビュー", "weight": 1.2, "tags": ["IaC"] },
+    { "id": "ansible", "name": "構成管理（Ansibleなど）", "category": "dev_auto", "description": "サーバー・ネットワーク機器の設定の自動化と冪等な構成管理", "weight": 1.0, "tags": ["自動化"] },
+    { "id": "ci_cd", "name": "CI/CD", "category": "dev_auto", "description": "ビルド・テスト・デプロイのパイプライン構築と運用", "weight": 1.1, "tags": ["CI/CD"] },
+    { "id": "git", "name": "Git・コードレビュー", "category": "dev_auto", "description": "ブランチ運用、プルリクエスト、レビューを通じたチーム開発", "weight": 0.8, "tags": ["バージョン管理"] },
+    { "id": "web_backend", "name": "Webバックエンド開発", "category": "dev_auto", "description": "Web APIやサーバーサイドアプリケーションの設計と実装", "weight": 1.1, "tags": ["開発"] },
+    { "id": "sql_db", "name": "SQL・データベース", "category": "dev_auto", "description": "テーブル設計、クエリ作成、性能調査、バックアップ", "weight": 0.9, "tags": ["データベース"] },
+    { "id": "api_integration", "name": "API・システム連携", "category": "dev_auto", "description": "SaaSや社内システムをAPIでつなぐ連携処理の設計と実装", "weight": 0.9, "tags": ["連携"] },
+
+    { "id": "requirements", "name": "要件定義", "category": "design_pm", "description": "業務課題のヒアリング、要件の整理と合意形成", "weight": 1.2, "tags": ["上流工程"] },
+    { "id": "basic_design", "name": "基本設計・方式設計", "category": "design_pm", "description": "システム構成、非機能要件、移行方式の設計と設計書作成", "weight": 1.1, "tags": ["上流工程", "設計"] },
+    { "id": "project_mgmt", "name": "プロジェクト管理", "category": "design_pm", "description": "スケジュール・課題・リスクの管理と進捗報告", "weight": 1.2, "tags": ["PM"] },
+    { "id": "vendor_mgmt", "name": "ベンダー調整・調達", "category": "design_pm", "description": "提案依頼、見積比較、契約・発注、委託先の管理", "weight": 1.0, "tags": ["調達"] },
+    { "id": "documentation", "name": "ドキュメント作成", "category": "design_pm", "description": "手順書・運用設計書・報告書の作成と標準化", "weight": 0.7, "tags": ["ドキュメント"] },
+    { "id": "itsm_process", "name": "ITサービスマネジメント", "category": "design_pm", "description": "インシデント・変更・問題管理などの運用プロセス設計と改善", "weight": 0.9, "tags": ["ITSM"] },
+    { "id": "cost_planning", "name": "IT予算・コスト計画", "category": "design_pm", "description": "IT投資の予算化、費用対効果の説明、コスト削減の計画", "weight": 0.9, "tags": ["予算"] },
+    { "id": "stakeholder", "name": "関係者調整・ファシリテーション", "category": "design_pm", "description": "部門横断の合意形成、会議運営、説明資料の作成", "weight": 1.0, "tags": ["調整"] }
+  ]
+}

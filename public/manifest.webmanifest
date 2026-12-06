@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "SkillCompass エンジニアスキル可視化＆適正年収チェッカー",
+  "short_name": "SkillCompass",
+  "description": "エンジニアのスキル・資格を可視化し、向いている職種と想定年収（推定値）を確認できます。データはブラウザ内にのみ保存されます。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

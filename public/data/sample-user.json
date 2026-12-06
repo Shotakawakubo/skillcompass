@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "profile": {
+    "displayName": "サンプルユーザー",
+    "yearsOfExperience": 6,
+    "roleLevel": "middle",
+    "area": "tokyo",
+    "english": "reading",
+    "targetRoleId": "infra_architect"
+  },
+  "skills": [
+    { "skillId": "linux_admin", "level": 4, "years": 6, "memo": "社内向けWebサーバー群の構築と運用。パッチ適用手順を標準化した" },
+    { "skillId": "windows_server", "level": 3, "years": 4, "memo": "ファイルサーバーの移行とアクセス権の棚卸し" },
+    { "skillId": "routing_switching", "level": 3, "years": 4, "memo": "拠点スイッチのVLAN再設計と入れ替え" },
+    { "skillId": "firewall_ops", "level": 3, "years": 3, "memo": "ファイアウォールのポリシー整理と変更管理" },
+    { "skillId": "virtualization", "level": 3, "years": 5, "memo": "仮想化基盤のリソース設計とバックアップ連携" },
+    { "skillId": "server_monitoring", "level": 3, "years": 5, "memo": "監視項目とアラートしきい値の見直しで誤報を削減" },
+    { "skillId": "aws", "level": 2, "years": 2, "memo": "検証環境の構築と運用" },
+    { "skillId": "id_management", "level": 3, "years": 3, "memo": "シングルサインオンと多要素認証の導入" },
+    { "skillId": "mdm", "level": 2, "years": 2, "memo": "PCのキッティング手順の自動化" },
+    { "skillId": "edr", "level": 2, "years": 1, "memo": "EDRの導入と検知時の一次対応手順の整備" },
+    { "skillId": "shell_script", "level": 3, "years": 5, "memo": "ログ集計・定期作業のスクリプト化" },
+    { "skillId": "ansible", "level": 2, "years": 1, "memo": "サーバー初期設定のプレイブック作成" },
+    { "skillId": "basic_design", "level": 3, "years": 3, "memo": "基盤更改プロジェクトの方式設計を担当" },
+    { "skillId": "vendor_mgmt", "level": 2, "years": 2, "memo": "保守ベンダーとの定例と見積比較" }
+  ],
+  "certifications": [
+    { "certId": "fe", "status": "acquired", "acquiredAt": "2020-11" },
+    { "certId": "lpic1", "status": "acquired", "acquiredAt": "2021-06" },
+    { "certId": "ccna", "status": "acquired", "acquiredAt": "2022-09" },
+    { "certId": "ap", "status": "acquired", "acquiredAt": "2023-12" },
+    { "certId": "aws_saa", "status": "studying" },
+    { "certId": "nw", "status": "planned", "plannedAt": "2027-10" }
+  ],
+  "milestones": [
+    { "id": "sample-ms-1", "date": "2020-04", "title": "インフラ運用チームに配属", "note": "監視と障害一次対応からスタート" },
+    { "id": "sample-ms-2", "date": "2022-04", "title": "拠点ネットワーク更改を担当", "note": "設計から切り替えまでを経験" },
+    { "id": "sample-ms-3", "date": "2024-10", "title": "認証基盤の刷新プロジェクトに参加", "note": "シングルサインオンと多要素認証の導入" },
+    { "id": "sample-ms-4", "date": "2025-07", "title": "基盤更改の方式設計を担当", "note": "オンプレミスとクラウドの併用構成を検討" }
+  ],
+  "treeOverrides": {},
+  "updatedAt": "2026-12-06T00:00:00.000Z"
+}
