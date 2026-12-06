@@ -44,3 +44,36 @@ export function datedFileName(prefix: string, ext: string, date: Date = new Date
   const d = String(date.getDate()).padStart(2, '0');
   return `${prefix}-${y}${m}${d}.${ext}`;
 }
+
+/** 画像を共有した結果 */
+export type ShareImageResult = 'shared' | 'copied' | 'downloaded' | 'cancelled';
+
+/**
+ * 画像を共有する。
+ * 1. 端末の共有メニュー（Web Share API）が使えればそれを開く
+ * 2. 使えなければ画像をクリップボードにコピーする
+ * 3. どちらもできなければダウンロードする
+ * 画像はこの端末の外へは、ユーザーが選んだ共有先にしか渡らない。
+ */
+export async function shareImage(blob: Blob, fileName: string, title: string): Promise<ShareImageResult> {
+  const file = new File([blob], fileName, { type: blob.type });
+  if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title });
+      return 'shared';
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
+      // 操作から時間がたって共有を拒否されたときなどは、下の方法に切り替える
+    }
+  }
+  if (typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function' && blob.type === 'image/png') {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      return 'copied';
+    } catch {
+      // コピーできない環境ではダウンロードする
+    }
+  }
+  downloadBlob(blob, fileName);
+  return 'downloaded';
+}

@@ -1,19 +1,19 @@
 // #/tree スキルツリー（4トラックのタブ、前提関係、ノード詳細とステータス切り替え）
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { SkillTreeNode, TrackId, TreeNodeStatus } from '../types/skill';
 import { TRACK_IDS } from '../types/skill';
 import { CERT_STATUS_LABELS, TREE_STATUS_LABELS } from '../constants/labels';
 import { calcTreeStatuses } from '../utils/calculator';
 import { buildHash } from '../utils/router';
-import { datedFileName, downloadBlob, svgToPng } from '../utils/download';
+import { datedFileName, downloadBlob, shareImage, svgToPng } from '../utils/download';
 import { downloadUserDataJson } from '../utils/storage';
-import { buildTreeSvg } from '../utils/treeImage';
+import { buildTreeSvg, treeImageTitle } from '../utils/treeImage';
 import { dependentNodes, layoutTrack, relatedRoles, treeNodeName } from '../utils/treeLayout';
 import { PageHeading } from '../components/PageHeading';
 import { SkillTreeSvg, StatusIcon, TREE_STATUS_STYLE } from '../components/SkillTreeSvg';
-import { secondaryButton } from '../components/buttonStyles';
+import { primaryButton, secondaryButton } from '../components/buttonStyles';
 import { useMasterData } from '../state/MasterDataContext';
 import { useUserData } from '../state/UserDataContext';
 
@@ -198,24 +198,68 @@ function TreeSavePanel({ statuses }: { statuses: Record<string, TreeNodeStatus> 
   const master = useMasterData();
   const { user, savePending, saveFailed } = useUserData();
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<'save' | 'share' | null>(null);
+  const [includeName, setIncludeName] = useState(true);
   const overrideCount = Object.keys(user.treeOverrides).length;
+  const hasName = user.profile.displayName.trim() !== '';
+
+  const title = treeImageTitle(user.profile.displayName, includeName, new Date());
+  const image = useMemo(() => buildTreeSvg(master, statuses, title), [master, statuses, title]);
+
+  // 共有メニューはボタン操作の直後でないと開けない端末があるため、PNG を先に作っておく
+  const pngRef = useRef<{ svg: string; blob: Blob } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      svgToPng(image.svg, image.width, image.height)
+        .then((blob) => {
+          if (!cancelled) pngRef.current = { svg: image.svg, blob };
+        })
+        .catch(() => {
+          // 作れなかったときはボタンを押したときにもう一度試す
+        });
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [image]);
+
+  const makePng = async (): Promise<Blob> => {
+    const cached = pngRef.current;
+    if (cached && cached.svg === image.svg) return cached.blob;
+    return svgToPng(image.svg, image.width, image.height);
+  };
 
   const saveImage = async () => {
-    setBusy(true);
+    setBusy('save');
     const now = new Date();
-    const name = user.profile.displayName.trim();
-    const title = `${name ? `${name} の` : ''}スキルツリー（${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} 時点）`;
-    const image = buildTreeSvg(master, statuses, title);
     try {
-      downloadBlob(await svgToPng(image.svg, image.width, image.height), datedFileName('skillcompass-tree', 'png', now));
+      downloadBlob(await makePng(), datedFileName('skillcompass-tree', 'png', now));
       setMessage({ ok: true, text: 'ツリーを画像（PNG）で保存しました。' });
     } catch {
       // PNG にできない環境では SVG のまま保存する
       downloadBlob(new Blob([image.svg], { type: 'image/svg+xml' }), datedFileName('skillcompass-tree', 'svg', now));
       setMessage({ ok: true, text: 'PNG にできなかったため、SVG 形式で保存しました。' });
     } finally {
-      setBusy(false);
+      setBusy(null);
+    }
+  };
+
+  const shareTreeImage = async () => {
+    setBusy('share');
+    try {
+      const result = await shareImage(await makePng(), datedFileName('skillcompass-tree', 'png'), title);
+      if (result === 'shared') setMessage({ ok: true, text: 'ツリーの画像を共有しました。' });
+      else if (result === 'copied')
+        setMessage({ ok: true, text: 'ツリーの画像をコピーしました。チャットやメールに貼り付けて送れます。' });
+      else if (result === 'downloaded')
+        setMessage({ ok: true, text: 'この環境では直接共有できないため、画像を保存しました。保存した画像を送ってください。' });
+      else setMessage(null);
+    } catch {
+      setMessage({ ok: false, text: '画像を作れませんでした。「画像（PNG）で保存」をお試しください。' });
+    } finally {
+      setBusy(null);
     }
   };
 
@@ -229,7 +273,7 @@ function TreeSavePanel({ statuses }: { statuses: Record<string, TreeNodeStatus> 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 id="tree-save-heading" className="text-sm font-bold text-slate-900">
-            ツリーの保存
+            ツリーの保存・共有
           </h2>
           <p className="mt-0.5 text-xs text-slate-600">
             {saveFailed
@@ -240,14 +284,34 @@ function TreeSavePanel({ statuses }: { statuses: Record<string, TreeNodeStatus> 
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={secondaryButton} onClick={() => void saveImage()} disabled={busy}>
-            {busy ? '作成中…' : '画像（PNG）で保存'}
+          <button
+            type="button"
+            className={primaryButton}
+            onClick={() => void shareTreeImage()}
+            disabled={busy !== null}
+          >
+            {busy === 'share' ? '作成中…' : '画像で共有'}
+          </button>
+          <button type="button" className={secondaryButton} onClick={() => void saveImage()} disabled={busy !== null}>
+            {busy === 'save' ? '作成中…' : '画像（PNG）で保存'}
           </button>
           <button type="button" className={secondaryButton} onClick={saveBackup}>
             バックアップ（JSON）
           </button>
         </div>
       </div>
+      {hasName && (
+        <label className="mt-2 flex w-fit items-center gap-2 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            name="tree-image-name"
+            checked={includeName}
+            onChange={(e) => setIncludeName(e.target.checked)}
+            className="h-4 w-4 accent-teal-700"
+          />
+          画像に表示名（{user.profile.displayName.trim()}）を入れる
+        </label>
+      )}
       {message && (
         <p role="status" className={`mt-2 text-sm ${message.ok ? 'text-teal-800' : 'text-red-700'}`}>
           {message.text}

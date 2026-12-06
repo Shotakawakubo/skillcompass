@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calcTreeStatuses } from '../src/utils/calculator';
-import { buildTreeSvg, escapeXml, wrapText } from '../src/utils/treeImage';
+import { buildTreeSvg, escapeXml, treeImageTitle, wrapText } from '../src/utils/treeImage';
 import { treeNodeName } from '../src/utils/treeLayout';
 import { loadMaster, makeUser } from './helpers';
 
@@ -61,5 +61,16 @@ describe('buildTreeSvg', () => {
     expect(image.width).toBeGreaterThan(0);
     expect(image.height).toBeGreaterThan(image.width / 2);
     expect(image.svg).toContain(`width="${image.width}" height="${image.height}"`);
+  });
+});
+
+describe('treeImageTitle', () => {
+  const date = new Date(2026, 11, 6);
+  it('表示名を入れる', () => {
+    expect(treeImageTitle(' 山田 ', true, date)).toBe('山田 のスキルツリー（2026/12/6 時点）');
+  });
+  it('表示名を入れない・空のときは名前なし', () => {
+    expect(treeImageTitle('山田', false, date)).toBe('スキルツリー（2026/12/6 時点）');
+    expect(treeImageTitle('  ', true, date)).toBe('スキルツリー（2026/12/6 時点）');
   });
 });

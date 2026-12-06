@@ -141,3 +141,9 @@ export function buildTreeSvg(master: MasterData, statuses: Record<string, TreeNo
   ].join('\n');
   return { svg, width, height };
 }
+
+/** ツリー画像の見出し（表示名は入れるかどうかを選べる） */
+export function treeImageTitle(displayName: string, includeName: boolean, date: Date): string {
+  const name = includeName ? displayName.trim() : '';
+  return `${name ? `${name} の` : ''}スキルツリー（${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()} 時点）`;
+}
